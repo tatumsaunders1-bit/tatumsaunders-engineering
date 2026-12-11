@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tatum Saunders</title>
+<meta name="claude:search" content="An engineering portfolio website for an Engineering Physics student. A home page of project cards leads to project pages, including a bridge design project with materials testing plots, a SolidWorks drawing, a photo carousel of Instron load testing and result figures. Green and white, with a wide bold name heading and serif text, like a personal portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a student engineering portfolio, confident and tidy.
+   IDEA: a project binder: a cover page of tabs, then a page per project in ruled boxes.
+   PICTURE: real photos, drawings and test plots of each project.
+   COLOUR and TYPE: Dartmouth-style forest green on white; Archivo wide for headings, Source Serif for text.
+   LAYOUT: centred column, 2-up card grid at home, boxed sections on project pages. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1712);--ink:light-dark(#22573a,#cfe6d6);--g:#2a6343;--gd:#235a3c;--line:light-dark(#d4d8d5,#2c3a31);--soft:light-dark(#f4f6f4,#16211a);--stroke:light-dark(#111,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,.sans{font-family:Archivo,system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit}
+.view{display:none}.view.on{display:block}
+.js .rv{opacity:0;transform:translateY(80px) scale(.9);transition:opacity .5s ease-out,transform .9s cubic-bezier(.34,1.56,.64,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .box.rv>*,.js .box.rv .two>div,.js .box.rv .tk li{opacity:0;transform:translateY(26px);transition:opacity .5s ease-out,transform .7s cubic-bezier(.34,1.56,.64,1)}
+.js .box.rv.in>*,.js .box.rv.in .two>div,.js .box.rv.in .tk li{opacity:1;transform:none}
+.js .box.rv.in>:nth-child(1){transition-delay:.12s}.js .box.rv.in>:nth-child(2){transition-delay:.22s}.js .box.rv.in>:nth-child(3){transition-delay:.32s}.js .box.rv.in>:nth-child(4){transition-delay:.42s}
+.js .box.rv.in .two>div:nth-child(2){transition-delay:.15s}
+.js .box.rv.in .tk li:nth-child(2){transition-delay:.45s}.js .box.rv.in .tk li:nth-child(3){transition-delay:.55s}.js .box.rv.in .tk li:nth-child(4){transition-delay:.65s}.js .box.rv.in .tk li:nth-child(1){transition-delay:.35s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<style>
+.home{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,72px) max(5vw,16px) 80px}
+.name{margin:0;text-align:center;white-space:nowrap;font-size:min(124px,8.6vw);line-height:1;font-weight:800;font-stretch:125%;letter-spacing:-.01em;color:var(--g);-webkit-text-stroke:clamp(2px,.25vw,3px) var(--stroke);paint-order:stroke fill}
+.tag{text-align:center;margin:22px 0 clamp(36px,5vw,64px);font-size:clamp(17px,2vw,22px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:860px;margin:0 auto}
+.card{position:relative;aspect-ratio:1;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;display:grid;place-items:center;text-decoration:none;background:var(--bg)}
+.card .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28;filter:grayscale(.15);transition:opacity .35s}
+.card.stripes .bg{opacity:1;background:repeating-linear-gradient(-45deg,transparent 0 22px,var(--line) 22px 23.5px)}
+.card.contract .bg{background-size:78%;background-repeat:no-repeat;opacity:.14}
+.card.wind .bg{background-size:cover;opacity:.42;filter:none}
+.card .in{position:relative;text-align:center;padding:24px;display:grid;justify-items:center;gap:18px}
+.card h2{margin:0;font:700 clamp(25px,3vw,40px)/1.12 "Source Serif 4",Georgia,serif;text-wrap:balance;color:var(--ink);text-shadow:0 0 14px var(--bg),0 0 4px var(--bg)}
+.pill{display:inline-block;padding:9px 28px;border:2.5px solid currentColor;border-radius:99px;font-size:17px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.card:hover h2,.card:focus-visible h2{text-shadow:none}.card:hover .pill,.card:focus-visible .pill{background:transparent}
+.card::after{content:"";position:absolute;inset:0;background:var(--g);opacity:0;transition:opacity .3s}
+.card .in{z-index:1}
+.card:hover::after,.card:focus-visible::after{opacity:.93}
+.card:hover h2,.card:hover .pill,.card:focus-visible h2,.card:focus-visible .pill{color:#fff}
+.card:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.card.solo{grid-column:1/-1;width:calc(50% - 11px);justify-self:center}
+.foot{text-align:center;margin-top:64px;font:15px Archivo,sans-serif;opacity:.8}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card.solo{width:100%}}
+</style>
+<main id="home" class="view on">
+  <section class="home">
+    <h1 class="name">Tatum Saunders</h1>
+    <p class="tag">Engineering Physics at Dartmouth College</p>
+    <div class="grid">
+      <a class="card stripes" href="#about"><div class="bg"></div><div class="in"><h2>About Me</h2><span class="pill">Learn more</span></div></a>
+      <a class="card" href="#bridge"><div class="bg" style="background-image:url(img/drawing.png);opacity:.32"></div><div class="in"><h2>ENGS 33: Bridge Design Project</h2><span class="pill">Learn more</span></div></a>
+      <a class="card contract" href="#contract"><div class="bg" style="background-image:url(img/contract.png)"></div><div class="in"><h2>ENGS 21: ContrACT</h2><span class="pill">Learn more</span></div></a>
+      <a class="card" href="#hixon"><div class="bg" style="background-image:url(img/hixon.jpg);opacity:.25"></div><div class="in"><h2>Hixon Lab</h2><span class="pill">Learn more</span></div></a>
+      <a class="card wind solo" href="#windaid"><div class="bg" style="background-image:url(img/windaid.jpg)"></div><div class="in"><h2>WindAid Institute Work</h2><span class="pill">Learn more</span></div></a>
+    </div>
+    <p class="foot">Tatum Saunders · Dartmouth College</p>
+  </section>
+</main>
+
+<!-- ============ PROJECT PAGE SHARED ============ -->
+<style>
+.proj{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 80px}
+.back{font:600 17px Archivo,sans-serif;text-decoration:none;color:var(--ink);display:inline-block;padding:10px 0}
+.back:hover{text-decoration:underline}
+.ptitle{margin:18px 0 6px;text-align:center;font-size:clamp(30px,5vw,58px);line-height:1.05;font-weight:700;font-stretch:115%;text-wrap:balance;color:var(--g)}
+:root[data-theme=dark] .ptitle,.ptitle{color:light-dark(var(--g),#8fd0a6)}
+.psub{text-align:center;margin:0 0 36px;font:18px Archivo,sans-serif}
+.box{max-width:1080px;margin:0 auto 28px;border:2px solid var(--g);border-radius:12px;padding:clamp(22px,4vw,48px)}
+.box h3{margin:0 0 14px;text-align:center;font-size:clamp(20px,2.4vw,26px);font-weight:600;color:light-dark(var(--g),#8fd0a6)}
+.box p{text-align:center;max-width:62em;margin:0 auto 12px;text-wrap:pretty}
+.fig{margin:0 auto}.fig img{border-radius:6px;margin:0 auto;border:1px solid var(--line)}
+.fig figcaption{text-align:center;margin-top:14px;font:600 18px Archivo,sans-serif;color:light-dark(var(--g),#8fd0a6)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:28px}
+.two h4{margin:0 0 12px;text-align:center;font:600 21px Archivo,sans-serif;color:light-dark(var(--g),#8fd0a6)}
+.two p{font-size:16px;margin-top:14px}
+.tk{margin:16px 0 0;padding-left:1.2em;font-size:16px;line-height:1.55;text-align:left}.tk li{margin-bottom:8px}.tk li::marker{color:var(--g)}
+.two img{background:#fff}
+.learned{margin-top:28px!important;font:600 17px/1.55 Archivo,sans-serif;color:light-dark(var(--g),#8fd0a6)}
+.note{font-size:13px;opacity:.75;text-align:center;font-family:Archivo,sans-serif}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+</style>
+
+<!-- ============ BRIDGE ============ -->
+<main id="bridge" class="view">
+<div class="proj">
+  <a class="back" href="#">← Back to all projects</a>
+  <h1 class="ptitle">ENGS 33: Bridge Design Project</h1>
+  <p class="psub">Solid Mechanics course project, Fall 2026</p>
+
+  <section class="box">
+    <h3>Project description</h3>
+    <p>In ENGS 33, Solid Mechanics, we applied the theory from class to design, analyze, build and test a scale model of a wood pedestrian bridge. The bridge had to be strong enough to carry a 1 kN load, stiff enough to limit deflection, light, and well made. My team, Team 5 (“Truss the Process”), built the model at 1:16 scale and tested it on an Instron machine with a single load at midspan.</p>
+  </section>
+
+  <section class="box">
+    <figure class="fig" style="max-width:780px"><img src="img/team.jpg" alt="Team Truss the Process holding their finished plywood truss bridge"><figcaption>Team Truss the Process</figcaption></figure>
+  </section>
+
+  <section class="box">
+    <h3>Materials and testing</h3>
+    <p>Bridges were built from 1/8 in plywood or basswood and wood glue, with panels cut on a laser cutter from SolidWorks drawings. To see how the plywood behaves, we tested it in tension and in bending on the Instron.</p>
+    <div class="two">
+      <div>
+        <h4>Tension test (Lab 1)</h4>
+        <img src="img/tension.png" alt="Engineering stress-strain curves for 3 mm and 6 mm plywood, cross-grain and parallel-grain" style="border-radius:6px;border:1px solid var(--line)">
+        <ul class="tk">
+          <li>Parallel-grain plywood was far stronger in tension: the class mean for 3&nbsp;mm was about 96&nbsp;MPa, against about 52&nbsp;MPa across the grain.</li>
+          <li>3&nbsp;mm parallel-grain was also the stiffest, with a modulus of elasticity of about 9.1&nbsp;GPa.</li>
+          <li>Wood is brittle in tension: stress rose almost linearly, then the sample fractured with no yielding.</li>
+          <li>Samples of the same type varied a lot (standard deviations of 5.7 to 12.2&nbsp;MPa), so wood is not a uniform material.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Bending test (Lab 2)</h4>
+        <img src="img/bending.png" alt="Load-deflection curves for 3 mm and 6 mm plywood beams in bending" style="border-radius:6px;border:1px solid var(--line)">
+        <ul class="tk">
+          <li>Parallel-grain plywood was much stronger in bending: 3&nbsp;mm reached about 132&nbsp;MPa, against about 44&nbsp;MPa across the grain.</li>
+          <li>3&nbsp;mm parallel-grain was the stiffest in bending, with a flexural modulus of about 15.1&nbsp;GPa.</li>
+          <li>6&nbsp;mm parallel-grain did not fail before the Instron&#8217;s 500&nbsp;N limit, so it had the highest failure load and its real limit is unknown.</li>
+          <li>Flexural and tensile moduli differed because plywood&#8217;s outer layers, farthest from the neutral axis, carry most of the bending.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="learned">What we specifically learned: plywood is much stronger along the grain, so grain direction and thickness had to be chosen piece by piece, based on the load each part carries, to hold the 1 kN the bridge had to support.</p>
+  </section>
+
+  <section class="box">
+    <h3>Design</h3>
+    <p>Our team designed the bridge in SolidWorks and used finite element analysis (FEA) to see how the structure carried load and to refine its geometry and size. The side panels are open trusses with triangular cut-outs.</p>
+    <figure class="fig" style="margin-top:24px"><img src="img/drawing.png" alt="SolidWorks assembly drawing of the truss bridge with dimensions and an isometric view"><figcaption>SolidWorks Bridge Design</figcaption></figure>
+  </section>
+
+  <style>
+  .car{position:relative;margin-top:26px}
+  .track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px}
+  .track::-webkit-scrollbar{display:none}
+  .track{--sw:calc((100% - 36px)/3)}
+  .slide{flex:0 0 var(--sw);scroll-snap-align:start;margin:0}
+  .slide.wide{flex-basis:calc(var(--sw) * 16 / 9)}.slide.wide img{aspect-ratio:4/3}
+  .slide img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+  .slide figcaption{font:14px Archivo,sans-serif;text-align:center;margin-top:8px}
+  .arr{position:absolute;top:calc(50% - 30px);width:52px;height:52px;border-radius:50%;border:2px solid var(--g);background:var(--bg);color:var(--g);font:600 24px Archivo,sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 10px #0002}
+  .arr:hover{background:var(--g);color:#fff}.arr:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+  .arr.l{left:-14px}.arr.r{right:-14px}
+  @media(max-width:900px){.track{--sw:calc((100% - 18px)/2)}}
+  @media(max-width:560px){.track{--sw:86%}.slide.wide{flex-basis:92%}.arr.l{left:-6px}.arr.r{right:-6px}}
+  </style>
+  <section class="box">
+    <h3>Final Product &amp; Instron Testing</h3>
+    <div class="car">
+      <div class="track" id="track" tabindex="0" aria-label="Final product and testing photos"></div>
+      <button class="arr l" id="prev" aria-label="Previous photo">‹</button>
+      <button class="arr r" id="next" aria-label="Next photo">›</button>
+    </div>
+  </section>
+
+  <style>
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1080px;margin:0 auto}
+  .stat{background:var(--gd);color:#fff;border-radius:12px;padding:30px 20px 22px;text-align:center;display:flex;flex-direction:column}
+  .stat .k{font:600 19px Archivo,sans-serif}
+  .stat .v{font:800 clamp(38px,5vw,64px)/1.1 Archivo,sans-serif;font-stretch:115%;margin:22px 0 10px;white-space:nowrap}
+  .stat .s{font:600 18px Archivo,sans-serif;min-height:1.4em}
+  .stat .fs{margin-top:auto;background:#ffffff1c;border-radius:8px;padding:16px 12px;font:600 16px/1.45 Archivo,sans-serif}
+  .rhead{text-align:center;font:600 clamp(22px,2.6vw,28px) Archivo,sans-serif;color:light-dark(var(--g),#8fd0a6);margin:48px 0 22px}
+  @media(max-width:760px){.stats{grid-template-columns:1fr}}
+  </style>
+  <h3 class="rhead">Result</h3>
+  <div class="stats">
+    <div class="stat"><div class="k">Final weight</div><div class="v">1.49 lbs</div><div class="s"></div><div class="fs">At full scale: about 6,088 lbs</div></div>
+    <div class="stat"><div class="k">Final load capacity</div><div class="v">3,873 lbs</div><div class="s">Set the overall course record</div><div class="fs">At full scale: about 991,600 lbs (4,411 kN)</div></div>
+    <div class="stat"><div class="k">Our economy</div><div class="v">2,606</div><div class="s">Load-to-weight ratio</div><div class="fs">At full scale: about 163</div></div>
+  </div>
+  <p style="text-align:center;max-width:52em;margin:22px auto 0;font:15px/1.6 Archivo,sans-serif">Model values are for the 1:16 scale bridge that was tested. Full-scale values assume the same material and the same stresses: weight scales with 16³ (4,096), load with 16² (256), and the load-to-weight ratio drops by a factor of 16.</p>
+</div>
+</main>
+
+<!-- ============ OTHER PAGES (content to come) ============ -->
+<main id="about" class="view"><div class="proj"><a class="back" href="#">← Back to all projects</a><h1 class="ptitle">About Me</h1><p class="psub">Engineering Physics at Dartmouth College</p><section class="box"><h3>About me</h3><p>This page is ready for your bio, photo and résumé link.</p></section></div></main>
+<!-- ============ CONTRACT ============ -->
+<style>
+.ca{max-width:1180px;margin:0 auto;padding:20px max(4vw,16px) 80px}
+.ca h2{font:700 clamp(26px,3.4vw,38px)/1.1 Archivo,sans-serif;font-stretch:112%;color:light-dark(var(--g),#8fd0a6);margin:0 0 14px;text-wrap:balance}
+.ca .lede{font-size:clamp(18px,2vw,21px);line-height:1.5;margin:0 0 18px;text-wrap:pretty}
+.ca .sec{margin-top:clamp(56px,8vw,96px)}
+.kicker{font:600 15px Archivo,sans-serif;opacity:.8;margin:0 0 8px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:18px}
+.hero h1{margin:0 0 6px;font:800 clamp(40px,6vw,76px)/1 Archivo,sans-serif;font-stretch:118%;color:light-dark(var(--g),#8fd0a6)}
+.hero .one{font:600 clamp(20px,2.4vw,27px)/1.35 Archivo,sans-serif;margin:16px 0 22px;text-wrap:balance}
+.award{display:flex;gap:14px;align-items:center;background:var(--gd);color:#fff;border-radius:14px;padding:16px 20px;max-width:520px}
+.award svg{flex:none;width:46px;height:46px}
+.award b{display:block;font:700 18px/1.25 Archivo,sans-serif}.award span{font:15px/1.35 Archivo,sans-serif;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{border:1.5px solid var(--g);border-radius:99px;padding:5px 14px;font:600 14px Archivo,sans-serif}
+.heroimg{position:relative}
+.heroimg img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:2px solid var(--g)}
+.heroimg .tagx{position:absolute;left:-14px;bottom:22px;background:var(--bg);border:2px solid var(--g);border-radius:10px;padding:8px 14px;font:600 14px Archivo,sans-serif;box-shadow:0 6px 18px #0002}
+/* problem band */
+.band2{margin-top:clamp(56px,8vw,96px);background:var(--gd);color:#fff;border-radius:18px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:center}
+.band2 .n{font:800 clamp(40px,5.5vw,68px)/1 Archivo,sans-serif;font-stretch:115%}
+.band2 .l{font:600 16px/1.4 Archivo,sans-serif;margin-top:8px;opacity:.95}
+.band2 p{margin:0;font:600 clamp(17px,1.8vw,20px)/1.45 Archivo,sans-serif}
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.step{border:2px solid var(--g);border-radius:14px;padding:22px;position:relative}
+.step svg{width:44px;height:44px;color:light-dark(var(--g),#8fd0a6)}
+.step h3{margin:12px 0 6px;font:700 20px Archivo,sans-serif;color:light-dark(var(--g),#8fd0a6)}
+.step p{margin:0;font-size:16px}
+.inside{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,48px);align-items:center;margin-top:36px}
+.inside img{width:100%;border-radius:14px;aspect-ratio:1;object-fit:cover}
+.parts{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.parts li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
+.parts b{font:700 17px Archivo,sans-serif;color:light-dark(var(--g),#8fd0a6);min-width:9.5em}
+.parts span{font-size:16px}
+/* journey */
+.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px;position:relative}
+.jcard{background:var(--soft);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.jcard img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.jcard .t{padding:16px 16px 18px}
+.jcard h3{margin:0 0 6px;font:700 17px/1.25 Archivo,sans-serif;color:light-dark(var(--g),#8fd0a6)}
+.jcard p{margin:0;font-size:15px;line-height:1.5}
+.jcard .res{display:inline-block;margin-top:10px;font:600 13px Archivo,sans-serif;padding:3px 10px;border-radius:99px}
+.res.bad{background:light-dark(#f6dcdc,#4a2626)}.res.good{background:light-dark(#d6ecdd,#1f4a2f)}
+/* results */
+.big4{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:24px}
+.tile{border:2px solid var(--g);border-radius:14px;padding:22px}
+.tile .n{font:800 clamp(34px,4.4vw,52px)/1 Archivo,sans-serif;font-stretch:112%;color:light-dark(var(--g),#8fd0a6)}
+.tile .l{font:600 16px/1.35 Archivo,sans-serif;margin-top:8px}
+.tile.time{grid-row:span 2;background:var(--gd);color:#fff;border-color:var(--gd);display:flex;flex-direction:column;justify-content:center}
+.tile.time .l{opacity:.95}.tile.time .n{color:#fff}
+.bars{margin-top:22px;display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:7.5em 1fr;align-items:center;gap:10px;font:600 15px Archivo,sans-serif}
+.bar i{display:block;height:30px;border-radius:6px;background:#fff;position:relative}
+.bar i em{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:700 14px Archivo,sans-serif;font-style:normal;color:var(--gd);white-space:nowrap}
+.bar i em.out{right:auto;left:calc(100% + 10px);color:#fff}
+.specs{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;font:16px/1.4 Archivo,sans-serif}
+.specs div{display:flex;gap:10px;align-items:baseline}
+.specs .y::before,.specs .n2::before,.specs .m::before{flex:none;font-weight:800;width:1.2em}
+.specs .y::before{content:"✓";color:#2a8a4f}.specs .n2::before{content:"✗";color:#b24a3c}.specs .m::before{content:"~";color:#b98a1c}
+/* quote + next */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:clamp(56px,8vw,96px)}
+.quote{background:var(--soft);border-radius:16px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;justify-content:center}
+.quote q{font:600 clamp(22px,2.6vw,30px)/1.3 "Source Serif 4",Georgia,serif;quotes:"\201C" "\201D"}
+.quote cite{margin-top:14px;font:15px Archivo,sans-serif;font-style:normal}
+.next{border:2px solid var(--g);border-radius:16px;padding:clamp(24px,4vw,40px)}
+.next ul{margin:0;padding-left:1.2em;font-size:17px}.next li{margin-bottom:8px}.next li::marker{color:var(--g)}
+.team{margin-top:28px;text-align:center;font:15px/1.6 Archivo,sans-serif}
+.team b{font-size:17px;color:light-dark(var(--g),#8fd0a6)}
+@media(max-width:900px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.big4{grid-template-columns:1fr 1fr}.tile.time{grid-column:1/-1;grid-row:auto}}
+@media(max-width:700px){.hero,.inside,.duo{grid-template-columns:1fr}.band2,.steps{grid-template-columns:1fr}.specs{grid-template-columns:1fr}.heroimg .tagx{left:10px}}
+@media(max-width:480px){.journey,.big4{grid-template-columns:1fr}}
+</style>
+<main id="contract" class="view">
+<div class="ca">
+  <a class="back" href="#">← Back to all projects</a>
+
+  <section class="hero">
+    <div>
+      <p class="kicker">ENGS 21: Introduction to Engineering · Winter 2026 · Team 14</p>
+      <h1>ContrACT</h1>
+      <p class="one">An arm sleeve that measures Parkinson’s rigidity at home in about a minute, with no doctor in the room.</p>
+      <div class="award">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="14" fill="#f2c94c"/><circle cx="24" cy="19" r="9.5" fill="none" stroke="#fff6" stroke-width="2"/><path d="M15 30l-5 14 7-3 4 6 4-13zM33 30l5 14-7-3-4 6-4-13z" fill="#e0b13a"/><path d="M24 12.5l2 4.2 4.6.6-3.3 3.2.8 4.6-4.1-2.2-4.1 2.2.8-4.6-3.3-3.2 4.6-.6z" fill="#fff"/></svg>
+        <div><b>Phillip R. Jackson Award</b><span>Best overall project in ENGS 21 for the term</span></div>
+      </div>
+    </div>
+    <div class="heroimg">
+      <img src="img/ca-hero.jpg" alt="ContrACT sleeve on a user's arm, wired to the ContrACT electronics box">
+    </div>
+  </section>
+
+  <section class="band2 rvx">
+    <div><div class="n">1.1M</div><div class="l">people in the U.S. live with Parkinson’s disease</div></div>
+    <div><div class="n">90,000</div><div class="l">new diagnoses every year</div></div>
+    <p>Rigidity, one of Parkinson’s main symptoms, is only judged by eye in a doctor’s office. Patients far from a specialist go months without a measurement.</p>
+  </section>
+
+  <style>
+  .ps{display:grid;grid-template-columns:minmax(0,.32fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:start;margin-top:clamp(48px,7vw,80px);padding-top:clamp(20px,3vw,32px);border-top:2px solid var(--g)}
+  .ps h2{margin:0}
+  .ps p{margin:0;font:400 clamp(19px,2.1vw,24px)/1.5 "Source Serif 4",Georgia,serif;text-wrap:pretty}
+  .ps p b{font-weight:700;color:light-dark(var(--g),#8fd0a6)}
+  @media(max-width:700px){.ps{grid-template-columns:1fr}}
+  </style>
+  <section class="ps rvx">
+    <h2>Problem statement</h2>
+    <p><b>Doctors cannot effectively and continuously assess and quantify rigidity progress of Parkinson’s Disease (PD) patients.</b> The current gold standard of elbow joint rigidity assessment is through an in-person evaluation by a medical professional, based on qualitative observations alone. This limits continuous monitoring and personalized treatment approaches for PD patients living in rural areas with limited access to specialized healthcare.</p>
+  </section>
+
+  <section class="sec">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 34c6-1 10-6 12-12s6-12 14-12"/><path d="M14 38c6-2 11-7 13-13s5-10 11-10"/><path d="M17 23l6 5M21 16l6 5"/></svg><h3>Put on the sleeve</h3><p>Slide your arm in and tighten the straps. The sensors are sewn in.</p></div>
+      <div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="22" cy="22" r="7"/><circle cx="22" cy="22" r="15"/><path d="M22 3v4M22 37v4"/></svg><h3>Press and move</h3><p>Press the button, then bend and straighten your elbow a few times.</p></div>
+      <div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="12" width="34" height="20" rx="3"/><path d="M11 26l6-7 5 4 7-9"/></svg><h3>Get a score</h3><p>A rigidity score appears on the screen, on the same 0 to 4 scale doctors use.</p></div>
+    </div>
+    <div class="inside">
+      <img src="img/ca-inside.jpg" alt="Open ContrACT box showing the Arduino and wiring">
+      <ul class="parts">
+        <li><b>EMG electrodes</b><span>read how hard the muscle is working</span></li>
+        <li><b>IMU</b><span>detects when the arm is fully bent and fully straight</span></li>
+        <li><b>Arduino</b><span>turns muscle activity at each position into a rigidity index</span></li>
+        <li><b>LCD + button</b><span>one press to start, score shown right away</span></li>
+        <li><b>Science behind it</b><span>the index is mapped to the clinical MDS-UPDRS scale using Endo et al.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>How we got there</h2>
+    <p class="lede">We couldn’t test on Parkinson’s patients in ten weeks, so we built a way to fake rigidity and iterated fast.</p>
+    <div class="journey">
+      <article class="jcard"><img src="img/ca-model.jpg" alt="Spring-and-brace rigidity model on a tester's arm"><div class="t"><h3>Simulated rigidity</h3><p>Springs on a brace resist elbow motion, like a stiff muscle.</p><span class="res good">Experts: good for rigid vs. not</span></div></article>
+      <article class="jcard"><img src="img/ca-proto1.jpg" alt="First two-band prototype with a force sensor and IMU"><div class="t"><h3>Prototype 1: force sensor</h3><p>Pressure on the bicep plus an IMU.</p><span class="res bad">No difference detected (n=9)</span></div></article>
+      <article class="jcard"><img src="img/ca-strap.jpg" alt="Sleeve with EMG electrodes and electronics laid out on a bench"><div class="t"><h3>Prototype 2: EMG</h3><p>Switched to muscle-signal sensing, as in the research literature.</p><span class="res good">Clear difference (n=6)</span></div></article>
+      <article class="jcard"><img src="img/ca-emg.jpg" alt="Final strap design worn on a user's arm"><div class="t"><h3>Sleeve design</h3><p>Tested fabrics for comfort and stretch, then added wider velcro straps.</p><span class="res good">Comfort 8.25 / 10</span></div></article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Results</h2>
+    <div class="big4">
+      <div class="tile time">
+        <div class="n">6× faster</div>
+        <div class="l">than an in-person rigidity exam</div>
+        <div class="bars">
+          <div class="bar">ContrACT<i style="width:16.6%"><em class="out">1:04 min</em></i></div>
+          <div class="bar">In-person<i style="width:100%"><em>6:19 min</em></i></div>
+        </div>
+        <div class="l" style="margin-top:8px;font-size:14px">ContrACT: 1:04 min (n=5). In-person exams also covered more joints (n=3).</div>
+      </div>
+      <div class="tile"><div class="n">8.25<small style="font-size:.5em">/10</small></div><div class="l">comfort score from users</div></div>
+      <div class="tile"><div class="n">270 g</div><div class="l">whole device, about 0.6 lb</div></div>
+      <div class="tile"><div class="n">$61.71</div><div class="l">price per device, under our $100 target</div></div>
+      <div class="tile"><div class="n">0.93</div><div class="l">score for healthy users, right in the expected no-rigidity range</div></div>
+    </div>
+    <div class="specs">
+      <div class="y">Accurate on healthy users</div>
+      <div class="y">Faster than the current standard</div>
+      <div class="y">Comfortable, portable, affordable</div>
+      <div class="m">Matches published Parkinson’s data; real patients still to test</div>
+      <div class="n2">Spring model can’t show different levels of rigidity</div>
+      <div class="n2">Fits about 61% of bicep sizes; needs a second size</div>
+    </div>
+  </section>
+
+  <section class="duo">
+    <div class="quote"><q>The sleeve looks simple and comfortable… ease of use and not requiring a lot of dexterity to apply are key.</q><cite>Dr. Marie-Hélène Saint-Hilaire, Professor of Neurology, Boston University</cite></div>
+    <div class="next"><h2>What’s next</h2><ul><li>A clinical study with Parkinson’s patients</li><li>Smaller electronics built into the sleeve</li><li>Two sleeve sizes for a better fit</li><li>Versions for the knee and neck</li></ul></div>
+  </section>
+
+  <p class="team"><b>Team 14</b><br>Tatum Saunders, Maire Crooks, Max Himstreet, Matthew Nannis<br>Mentored by Dr. Stephen Lee (Dartmouth-Hitchcock Parkinson’s Center), Dr. Helen Bronte-Stewart (Stanford), Dr. Marie-Hélène Saint-Hilaire (BU) and Chrissy Stevens, PT</p>
+</div>
+</main>
+
+<main id="hixon" class="view"><div class="proj"><a class="back" href="#">← Back to all projects</a><h1 class="ptitle">Hixon Lab</h1><p class="psub">Research</p><section class="box"><figure class="fig" style="max-width:760px"><img src="img/hixon.jpg" alt="Scanning electron micrograph of a porous material"></figure><p style="margin-top:20px">Project write-up to come.</p></section></div></main>
+<main id="windaid" class="view"><div class="proj"><a class="back" href="#">← Back to all projects</a><h1 class="ptitle">WindAid Institute Work</h1><p class="psub">Wind turbine work</p><section class="box"><figure class="fig" style="max-width:240px"><img src="img/windaid.jpg" alt="WindAid Institute logo"></figure><p style="margin-top:20px">Project write-up to come.</p></section></div></main>
+
+<script>
+{
+const photos=[
+ ['bridge-closeup.jpg','The finished bridge','wide'],
+ ['bridges-table.jpg','Class bridges lined up before testing'],
+ ['test-intact.jpg','Bridge set in Instron before testing'],
+ ['test-failure.jpg','Bridge after failure point in Instron'],
+ ['test-broken.jpg','After the test']
+];
+const track=document.getElementById('track');
+track.innerHTML=photos.map(([f,c,k])=>`<figure class="slide ${k||''}"><img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const step=d=>{const s=track.querySelector('.slide');const w=s.getBoundingClientRect().width+18;
+  const max=track.scrollWidth-track.clientWidth;let x=track.scrollLeft+d*w;
+  if(x>max+4)x=0;else if(x<-4)x=max;track.scrollTo({left:x,behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+const views=['bridge','about','contract','hixon','windaid'];
+const route=()=>{const h=location.hash.slice(1);const id=views.includes(h)?h:'home';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+  window.scrollTo(0,0);document.title=id==='home'?'Tatum Saunders':document.querySelector('#'+id+' h1').textContent+' · Tatum Saunders'};
+addEventListener('hashchange',route);route();
+const nm=document.querySelector('.name');
+const fit=()=>{if(!nm.offsetParent)return;nm.style.fontSize='';const box=nm.parentElement.clientWidth-parseFloat(getComputedStyle(nm.parentElement).paddingLeft)*2;
+  const w=nm.scrollWidth;if(w>box){nm.style.fontSize=(parseFloat(getComputedStyle(nm).fontSize)*box/w*0.98)+'px'}};
+new ResizeObserver(fit).observe(document.body);document.fonts&&document.fonts.ready.then(fit);addEventListener('hashchange',fit);
+document.documentElement.classList.add('js');
+const els=document.querySelectorAll('.box,.stat,.card,.rhead,.ptitle,.psub,.name,.tag,.ca .hero>*,.rvx,.ca h2,.ca .lede,.step,.inside>*,.jcard,.tile,.specs,.quote,.next,.team');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -12% 0px'});
+els.forEach(el=>{el.classList.add('rv');
+  const sib=[...el.parentElement.children].filter(c=>c.matches('.stat,.card,.step,.jcard,.tile,.hero>*,.inside>*'));
+  const i=sib.indexOf(el);if(i>0)el.style.transitionDelay=(el.matches('.card')?i%2*0.09:i*0.1)+'s';
+  io.observe(el)});
+}
+</script>
+</body>
+</html>
